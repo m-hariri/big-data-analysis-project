@@ -1,0 +1,5 @@
+Cleaning: {'input': 1200000, 'to_address_set_null': 698, 'dropped_invalid': 0, 'dropped_duplicates': 0}; replaying 100000 records
+Target rate : 500.0
+Sent        : 100000 (errors: 0)
+Duration(s) : 200.00
+Actual rate : 500.00 msg/s

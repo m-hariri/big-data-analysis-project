@@ -1,0 +1,176 @@
+======================================================================
+SAMPLE RECORDS (first 3): Kafka message vs parquet source
+======================================================================
+
+--- Kafka message ---
+{
+  "hash": "0xef5422b93f2dee7d7e34be7e462bb46c830df3b7fc90ea4ba5f4f292a8a5798c",
+  "from_address": "0xe0f0cfde7ee664943906f17f7f14342e76a5cec7",
+  "input": "0xa9059cbb000000000000000000000000b9b763ec49277344166ef2217598bbded4658cfa000000...(138 chars)",
+  "block_hash": "0x7847b88dbb43bf3a0de3795c03719ef763a593f5c6e39c5ee3057d733907e424",
+  "to_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "receipt_contract_address": null,
+  "nonce": 376402,
+  "transaction_index": 0,
+  "gas": 207128,
+  "receipt_cumulative_gas_used": 63209,
+  "receipt_gas_used": 63209,
+  "receipt_status": 1,
+  "block_number": 12345787,
+  "max_fee_per_gas": 0,
+  "max_priority_fee_per_gas": 0,
+  "transaction_type": 0,
+  "receipt_effective_gas_price": 716000000000,
+  "value": "0",
+  "gas_price": "716000000000",
+  "block_timestamp": "2021-05-01T03:09:24",
+  "event_time": "2021-05-01T03:09:24",
+  "ingestion_time": "2026-12-04T09:32:50.182084+00:00"
+}
+--- Source row (parquet) ---
+  block_timestamp : 2021-05-01 03:09:24
+  event_time      : 2021-05-01 03:09:24
+  value (double)  : 0.0
+  gas_price       : 716000000000
+  to_address      : '0xdac17f958d2ee523a2206206994597c13d831ec7'
+  => event time 2021-05-01T03:09:24  vs  ingestion 2026-12-04T09:32:50.182084+00:00
+
+--- Kafka message ---
+{
+  "hash": "0xb3f5d698a60fedfb7c50a5ad8d87c2016a598093e6d1f1858e70225dcc304a46",
+  "from_address": "0xc098b2a3aa256d2140208c3de6543aaef5cd3a94",
+  "input": "0x",
+  "block_hash": "0x7847b88dbb43bf3a0de3795c03719ef763a593f5c6e39c5ee3057d733907e424",
+  "to_address": "0x7f6fa589d48d42fd290a976abd9634c32405ec0b",
+  "receipt_contract_address": null,
+  "nonce": 294523,
+  "transaction_index": 1,
+  "gas": 63000,
+  "receipt_cumulative_gas_used": 84209,
+  "receipt_gas_used": 21000,
+  "receipt_status": 1,
+  "block_number": 12345787,
+  "max_fee_per_gas": 0,
+  "max_priority_fee_per_gas": 0,
+  "transaction_type": 0,
+  "receipt_effective_gas_price": 705900000000,
+  "value": "20811209609999998976",
+  "gas_price": "705900000000",
+  "block_timestamp": "2021-05-01T03:09:24",
+  "event_time": "2021-05-01T03:09:24",
+  "ingestion_time": "2026-12-04T09:32:50.184104+00:00"
+}
+--- Source row (parquet) ---
+  block_timestamp : 2021-05-01 03:09:24
+  event_time      : 2021-05-01 03:09:24
+  value (double)  : 2.081120961e+19
+  gas_price       : 705900000000
+  to_address      : '0x7f6fa589d48d42fd290a976abd9634c32405ec0b'
+  => event time 2021-05-01T03:09:24  vs  ingestion 2026-12-04T09:32:50.184104+00:00
+
+--- Kafka message ---
+{
+  "hash": "0xc56876b4147a8e4825dd4c5ea6f22f208cf27d0a6d9d870423e47e64c8d342df",
+  "from_address": "0xb615893936c53440253e61e7288055f246e65886",
+  "input": "0x",
+  "block_hash": "0x7847b88dbb43bf3a0de3795c03719ef763a593f5c6e39c5ee3057d733907e424",
+  "to_address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+  "receipt_contract_address": null,
+  "nonce": 2,
+  "transaction_index": 2,
+  "gas": 42000,
+  "receipt_cumulative_gas_used": 105209,
+  "receipt_gas_used": 21000,
+  "receipt_status": 1,
+  "block_number": 12345787,
+  "max_fee_per_gas": 0,
+  "max_priority_fee_per_gas": 0,
+  "transaction_type": 0,
+  "receipt_effective_gas_price": 674000000000,
+  "value": "2070740000000000000",
+  "gas_price": "674000000000",
+  "block_timestamp": "2021-05-01T03:09:24",
+  "event_time": "2021-05-01T03:09:24",
+  "ingestion_time": "2026-12-04T09:32:50.186095+00:00"
+}
+--- Source row (parquet) ---
+  block_timestamp : 2021-05-01 03:09:24
+  event_time      : 2021-05-01 03:09:24
+  value (double)  : 2.07074e+18
+  gas_price       : 674000000000
+  to_address      : '0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be'
+  => event time 2021-05-01T03:09:24  vs  ingestion 2026-12-04T09:32:50.186095+00:00
+
+======================================================================
+CONTRACT-CREATION EXAMPLES (to_address null in message)
+======================================================================
+
+--- Kafka message ---
+{
+  "hash": "0x5998d8ead9ff415dd3a0ece579e13e51659e78129a064fc3da47b7bc410e0300",
+  "from_address": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+  "input": "0x608060405234801561001057600080fd5b5060008054600160a060020a03191633179055610261...(1320 chars)",
+  "block_hash": "0xf97034db37ffec5091f1ef18afb84313573c3de6f5632bb3bff483a827026041",
+  "to_address": null,
+  "receipt_contract_address": "0x1b234c3b1ee2078b0a8dfb9ef3345dafac20a419",
+  "nonce": 62364,
+  "transaction_index": 132,
+  "gas": 409094,
+  "receipt_cumulative_gas_used": 13007225,
+  "receipt_gas_used": 205859,
+  "receipt_status": 1,
+  "block_number": 12345826,
+  "max_fee_per_gas": 0,
+  "max_priority_fee_per_gas": 0,
+  "transaction_type": 0,
+  "receipt_effective_gas_price": 29750000000,
+  "value": "0",
+  "gas_price": "29750000000",
+  "block_timestamp": "2021-05-01T03:16:13",
+  "event_time": "2021-05-01T03:16:13",
+  "ingestion_time": "2026-12-04T09:33:04.304221+00:00"
+}
+--- Source to_address was: 'None'
+
+--- Kafka message ---
+{
+  "hash": "0x09821f3ca172599eabcda4cae035d2f1aacd7ee549d0f677957608370fcf82c5",
+  "from_address": "0x3a712cc47aeb0f20a7c9de157c05d74b11f172f5",
+  "input": "0x60c880600b6000396000f36020806000803760218160008060026048f136602014167f936606a2...(424 chars)",
+  "block_hash": "0x0b72492275e0cc030982c0cdaed66a0dfcb2f6b081703bc2bdfa3dc5d297135d",
+  "to_address": null,
+  "receipt_contract_address": "0x20170de739026c2129e3febddc2104631003b9a1",
+  "nonce": 4084,
+  "transaction_index": 157,
+  "gas": 144528,
+  "receipt_cumulative_gas_used": 10722983,
+  "receipt_gas_used": 96352,
+  "receipt_status": 1,
+  "block_number": 12345830,
+  "max_fee_per_gas": 0,
+  "max_priority_fee_per_gas": 0,
+  "transaction_type": 0,
+  "receipt_effective_gas_price": 31000000000,
+  "value": "544324723429409984",
+  "gas_price": "31000000000",
+  "block_timestamp": "2021-05-01T03:17:03",
+  "event_time": "2021-05-01T03:17:03",
+  "ingestion_time": "2026-12-04T09:33:05.630213+00:00"
+}
+--- Source to_address was: 'None'
+
+======================================================================
+SUMMARY
+======================================================================
+Messages read                : 100000
+Messages with null to_address: 51
+missing_field               : 0
+ts_mismatch                 : 0
+event_time_mismatch         : 0
+block_mismatch              : 0
+value_mismatch              : 0
+gas_mismatch                : 0
+gas_price_mismatch          : 0
+to_mismatch                 : 0
+ingestion_not_after_event   : 0
+RESULT: PASS
